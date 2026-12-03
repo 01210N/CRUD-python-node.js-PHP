@@ -1,0 +1,9 @@
+<% if (errors && errors.length > 0) { %>
+<div class="alert alert-danger">
+    <ul class="mb-0">
+        <% errors.forEach(function(e) { %>
+            <li><%= e %></li>
+        <% }); %>
+    </ul>
+</div>
+<% } %>

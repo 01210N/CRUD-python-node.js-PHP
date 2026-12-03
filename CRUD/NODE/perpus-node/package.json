@@ -1,0 +1,15 @@
+{
+  "name": "perpus-node",
+  "version": "1.0.0",
+  "description": "Aplikasi CRUD Perpustakaan dengan Node.js, Express, EJS, dan MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mysql2": "^3.11.0"
+  }
+}

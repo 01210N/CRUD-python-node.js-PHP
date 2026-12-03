@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Data Peminjaman</h3>
+    <a href="/peminjaman/tambah" class="btn btn-success">+ Pinjam Buku</a>
+</div>
+
+<form method="get" class="mb-3 d-flex gap-2 align-items-center">
+    <label for="status">Status:</label>
+    <select name="status" id="status" class="form-select w-auto" onchange="this.form.submit()">
+        <option value="">Semua</option>
+        <option value="dipinjam" <%= status === 'dipinjam' ? 'selected' : '' %>>Dipinjam</option>
+        <option value="kembali" <%= status === 'kembali' ? 'selected' : '' %>>Kembali</option>
+    </select>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>ID</th><th>Anggota</th><th>Judul Buku</th><th>Tgl Pinjam</th>
+            <th>Tgl Kembali</th><th>Status</th><th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+    <% if (daftar.length > 0) { %>
+        <% daftar.forEach(function(p) { %>
+        <tr>
+            <td><%= p.id_pinjam %></td>
+            <td><%= p.nama %></td>
+            <td><%= p.judul %></td>
+            <td><%= p.tgl_pinjam %></td>
+            <td><%= p.tgl_kembali || '-' %></td>
+            <td>
+                <% if (p.status === 'kembali') { %>
+                    <span class="badge bg-success">kembali</span>
+                <% } else if (p.hari_terlambat > 0) { %>
+                    <span class="badge bg-danger">terlambat <%= p.hari_terlambat %> hari</span>
+                <% } else { %>
+                    <span class="badge bg-warning text-dark">dipinjam</span>
+                <% } %>
+            </td>
+            <td>
+                <% if (p.status === 'dipinjam') { %>
+                    <form action="/peminjaman/<%= p.id_pinjam %>/kembalikan"
+                          method="post" class="d-inline">
+                        <button class="btn btn-sm btn-primary">Kembalikan</button>
+                    </form>
+                <% } %>
+                <form action="/peminjaman/<%= p.id_pinjam %>/hapus"
+                      method="post" class="d-inline" onsubmit="return confirm('Hapus transaksi ini?')">
+                    <button class="btn btn-sm btn-danger">Hapus</button>
+                </form>
+            </td>
+        </tr>
+        <% }); %>
+    <% } else { %>
+        <tr><td colspan="7" class="text-center">Belum ada transaksi</td></tr>
+    <% } %>
+    </tbody>
+</table>
+
+<%- include('../partials/footer') %>
